@@ -33,7 +33,7 @@ Day3のデータベース演習をCloudFormationで自動化したバージョ�
 
 1. **CloudFormationコンソール**にアクセス
 2. 「スタックの作成」→「新しいリソースを使用（標準）」
-3. **テンプレートファイル**: <a href="https://github.com/haw/aws-education-materials/blob/main/day3/db-lab/cloudformation/day3-db-lab-manual.yaml" target="_blank" rel="noopener noreferrer">day3-db-lab-manual.yaml</a> をアップロードし、「次へ」
+3. **テンプレートファイル**: <a href="https://github.com/haw/aws-education-hands-on/blob/main/day3/db-lab/cloudformation/day3-db-lab-manual.yaml" target="_blank" rel="noopener noreferrer">day3-db-lab-manual.yaml</a> をアップロードし、「次へ」
 4. **スタック名**: `Day3DbLabStack`を入力し、「次へ」
 4. **スタックオプションの設定**: デフォルト値のまま「次へ」
 5. 「送信」をクリック
@@ -45,7 +45,13 @@ Day3のデータベース演習をCloudFormationで自動化したバージョ�
 
 - スタックのステータスが **`CREATE_COMPLETE`** になれば、AWSリソースの作成自体は完了です（所要時間の目安は下記「⏰ デプロイ時間」を参照）
 - 「出力」タブに `ApplicationUrl` / `DatabaseEndpoint` / `VpcId` の3つが表示されていることを確認してください
-- ⚠️ `CREATE_COMPLETE` になった直後は、EC2インスタンス内でアプリケーションのセットアップ（Node.jsのインストールやデータベースの初期化など）がまだ動いています。**数分待ってから** `ApplicationUrl` にアクセスしてください
+- ⚠️ `CREATE_COMPLETE` になった直後は、EC2インスタンス内でアプリケーションのセットアップ（Node.jsのインストールやデータベースの初期化など）がまだ動いています。次の手順で、セットアップが終わったことを確かめてから `ApplicationUrl` にアクセスしてください
+    1. EC2コンソールで `employee-web-server-cf` を選び、**Session Manager**で接続する
+    2. 次のコマンドを実行し、`status: done` と表示されるまで待つ（終わるまで `.` が表示され続けます）
+        ```bash
+        sudo cloud-init status --wait
+        ```
+    3. `status: error` と表示された場合は、下記「🔍 トラブルシューティング」の「ユーザーデータログ確認」でエラーの原因を確認する
 - ブラウザで `ApplicationUrl` を開き、Employee Management Systemの画面が表示されれば完了です
 
 ⚠️ 必要な操作はここまで。以下は参考情報。
@@ -115,7 +121,7 @@ aws cloudformation delete-stack \
 ### **アプリケーションにアクセスできない**
 1. **EC2インスタンス状態確認**
    ```bash
-   aws ec2 describe-instances --filters "Name=tag:Name,Values=employee-web-server"
+   aws ec2 describe-instances --filters "Name=tag:Name,Values=employee-web-server-cf"
    ```
 
 2. **セキュリティグループ設定確認**

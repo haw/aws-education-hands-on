@@ -144,19 +144,20 @@
 3. 「接続」をクリック
 4. ブラウザ内でLinuxコマンドを実行
     ```bash
-    sudo su - ec2-user
+    sudo -iu ec2-user
     sudo cat /var/www/html/index.html
     sudo tail -f /var/log/httpd/access_log
     ```
 
     ※ `sudo` = superuser do とする説とsubstitute user, doとする説がある  
-    ※ `su` = substitute user  
+    ※ `-i` = 切り替え先のユーザーとしてログインし直す（ホームディレクトリや環境変数がそのユーザーのものになる）  
+    ※ `-u ec2-user` = 切り替え先のユーザーを `ec2-user` にする  
     ※ `ec2-user` = Amazon Linux AMIで作ったマシンに作られるユーザー名  
     ※ `cat` = ファイルの中身を確認するコマンド。  
     ※ `tail` = ファイルの末尾を表示するコマンド。オプションの`-f`は、`--follow`の短縮系で、「output appended data as the file grows（ファイルが育つ（grows）につれて、新しいデータを追いかけて（follow）表示する）」の意味  
     ※ `sudo tail -f /var/log/httpd/access_log` した後、`http://[パブリックIP]` にアクセスし、ブラウザをリロードすると、ログが成長する様子が見える  
     ※ `sudo tail -f /var/log/httpd/access_log` の止め方は、「Ctl + c」  
-    ※ 接続した直後のプロンプトは `sh-5.2$`（ユーザーは `ssm-user`）。`sudo su - ec2-user` を実行すると `[ec2-user@ip-172-31-x-x ~]$` に変わる。このプロンプトの変化が、`ec2-user` に切り替わった証拠  
+    ※ 接続した直後のプロンプトは `sh-5.2$`（ユーザーは `ssm-user`）。`sudo -iu ec2-user` を実行すると `[ec2-user@ip-172-31-x-x ~]$` に変わる。このプロンプトの変化が、`ec2-user` に切り替わった証拠  
     ※ `access_log` には `/favicon.ico` への `404` や、送信元が `"-"` の `408` が混ざることがあるが、いずれも正常。自分のアクセスが `200` で記録されていれば成功している  
     ※ `access_log` のタイムスタンプは UTC（`+0000`）。Webページに表示される日時は日本時間なので、同じアクセスでも9時間ずれて見える  
 
@@ -282,7 +283,7 @@
 #### 2. 動作確認 (Phase 1と同じ)
 
 - ブラウザで `http://[パブリックIP]` にアクセスし、Webページが表示される
-- 「接続」→ Session Manager で接続し、`sudo su - ec2-user` を実行する
+- 「接続」→ Session Manager で接続し、`sudo -iu ec2-user` を実行する
     - プロンプトのホスト名が **`ip-10-0-x-x`** になっていることを確認します
     - Phase 1 では `ip-172-31-x-x` でした。VPCのCIDRがそのままホスト名に現れるため、別のネットワーク上にいることが確認できます
 

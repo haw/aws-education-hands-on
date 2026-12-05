@@ -62,7 +62,7 @@
 
 ## 🚀 Step 3: バケットポリシー設定
 
-1. サンプルの<a href="https://github.com/haw/aws-education-materials/blob/main/day1/5min-impact-lab/materials/bucket-policy.json" target="_blank" rel="noopener noreferrer">bucket-policy.json</a> の内容をコピー(下図参照)
+1. サンプルの<a href="https://github.com/haw/aws-education-hands-on/blob/main/day1/5min-impact-lab/materials/bucket-policy.json" target="_blank" rel="noopener noreferrer">bucket-policy.json</a> の内容をコピー(下図参照)
 
     ![](images/s3-copy-bucket-policy-sample.png)
 
@@ -87,7 +87,7 @@
 
 ### HTMLファイルをダウンロード
 
-1. 「<a href="https://github.com/haw/aws-education-materials/blob/main/day1/5min-impact-lab/materials/index.html" target="_blank" rel="noopener noreferrer">index.html</a>」ファイルと「<a href="https://github.com/haw/aws-education-materials/blob/main/day1/5min-impact-lab/materials/JumpingBallRunner-SingleFile.html" target="_blank" rel="noopener noreferrer">JumpingBallRunner-SingleFile.html</a>」の2つの.htmlファイルをダウンロードする
+1. 「<a href="https://github.com/haw/aws-education-hands-on/blob/main/day1/5min-impact-lab/materials/index.html" target="_blank" rel="noopener noreferrer">index.html</a>」ファイルと「<a href="https://github.com/haw/aws-education-hands-on/blob/main/day1/5min-impact-lab/materials/JumpingBallRunner-SingleFile.html" target="_blank" rel="noopener noreferrer">JumpingBallRunner-SingleFile.html</a>」の2つの.htmlファイルをダウンロードする
 
     ダウンロード方法は、リンクをクリックして開いた別タブでダウンロードボタンを押す。(下図参照)
     ![](images/github-download.png)
