@@ -72,7 +72,7 @@ Day 3演習内容(VPC + DB Subnet Group + SG + RDS + EC2)と同じものをCloud
   
   > **AWS Academy環境ではない方は**: セッションマネージャーを使用するため、`AmazonSSMManagedInstanceCore`ポリシーがアタッチされたIAMロールを作成し、インスタンスプロファイルとして設定してください。
 
-- **ユーザーデータ**: <a href="https://github.com/haw/aws-education-materials/blob/main/day3/db-lab/materials/user-data-webapp.txt" target="_blank" rel="noopener noreferrer">user-data-webapp.txt</a> の内容をコピー & ペースト  
+- **ユーザーデータ**: <a href="https://github.com/haw/aws-education-hands-on/blob/main/day3/db-lab/materials/user-data-webapp.txt" target="_blank" rel="noopener noreferrer">user-data-webapp.txt</a> の内容をコピー & ペースト  
     - `YOUR_RDS_ENDPOINT_HERE`を`[RDSエンドポイント]`(※次参照)で書き換える（先頭の方に1箇所）
     - `[RDSエンドポイント]` = RDSコンソール→データベース→`employee-database-cf`→接続とセキュリティ→エンドポイントの値 (RDSのコンソールに戻っても表示されない場合は待つ。「待つ」のも仕事のうち!)
 
@@ -101,7 +101,7 @@ _「ステータスチェック」に合格していること。_
 1. **Session Manager**で`ha-web-server-2`に接続
 2. **ユーザー切り替え**:
     ```bash
-    sudo su - ec2-user
+    sudo -iu ec2-user
     ```
 
 3. アプリケーションの状態を確認
@@ -295,6 +295,17 @@ _状態(ステータス)が **アクティブ** であること_
 
 Day 4完了時点の完成形を作れるCloudFormationテンプレートをプレゼント🎁します。  
 スタック名は、たとえば「Day4CompleteStack」とでもつけてください。  
+
+`CREATE_COMPLETE` になった直後は、EC2インスタンス内でアプリケーションのセットアップがまだ動いています。次の手順で、セットアップが終わったことを確かめてからアクセスしてください。  
+
+1. EC2コンソールで `employee-web-server-cf-day4` を選び、**Session Manager**で接続する
+2. 次のコマンドを実行し、`status: done` と表示されるまで待つ（終わるまで `.` が表示され続けます）
+    ```bash
+    sudo cloud-init status --wait
+    ```
+3. `ha-web-server-2-cf-day4` でも、手順1〜2を同じように行う
+4. `status: error` と表示された場合は、そのインスタンスで `sudo cat /var/log/cloud-init-output.log` を実行し、エラーの原因を確認する
+5. 2台とも `status: done` になったら、スタックの「出力」タブの `ALBUrl` をブラウザで開く
 
 ---
 

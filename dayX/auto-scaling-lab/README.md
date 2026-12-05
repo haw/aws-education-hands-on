@@ -489,7 +489,7 @@ EC2コンソール → **load-test-server** を選択 → **接続** → **セ�
 ### 12-3. loadtestインストール
 
 ```bash
-sudo su - ec2-user
+sudo -iu ec2-user
 
 # Install Node.js 24 via NodeSource
 curl -fsSL https://rpm.nodesource.com/setup_24.x | sudo bash -
@@ -537,7 +537,7 @@ NODE_OPTIONS="--max-old-space-size=2048" loadtest --rps 2 -c 40 -t 300 http://<A
 Session Managerで接続し、状態確認:
 
 ```bash
-sudo su - ec2-user
+sudo -iu ec2-user
 sudo systemctl status employee-app
 ```
 

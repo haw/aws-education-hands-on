@@ -87,7 +87,7 @@
 
 #### Python版コード
 
-<a href="https://github.com/haw/aws-education-materials/blob/main/day1/s3-notification-lab/materials/lambda-python.py" target="_blank" rel="noopener noreferrer">lambda-python.py</a> を参照してください。AWSコンソール上の「コード」タブで、Copy & Pasteしてください。  
+<a href="https://github.com/haw/aws-education-hands-on/blob/main/day1/s3-notification-lab/materials/lambda-python.py" target="_blank" rel="noopener noreferrer">lambda-python.py</a> を参照してください。AWSコンソール上の「コード」タブで、Copy & Pasteしてください。  
 
 ### Step 5: SNSトピックARNの設定
 
